@@ -1,0 +1,47 @@
+services:
+  frame-api:
+    build: ./backend
+    container_name: frame-api
+    restart: unless-stopped
+    environment:
+      - ADMIN_USER=${ADMIN_USER:-admin}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - JWT_SECRET=${JWT_SECRET}
+      - APP_DATA_DIR=/app/data
+      - TZ=Asia/Shanghai
+    volumes:
+      - ./data:/app/data
+    expose:
+      - "8000"
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - frame-net
+
+  frame-nginx:
+    image: nginx:1.27-alpine
+    container_name: frame-nginx
+    restart: unless-stopped
+    ports:
+      - "192.168.2.177:18080:80"
+    volumes:
+      - ./frontend/dist:/usr/share/nginx/html:ro
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - frame-api
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - frame-net
+
+networks:
+  frame-net:
+    driver: bridge
