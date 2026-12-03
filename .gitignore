@@ -1,0 +1,15 @@
+.env
+__pycache__/
+*.pyc
+node_modules/
+frontend/dist/
+data/photos/*
+data/thumbnails/*
+data/temp/*
+data/backups/*
+data/database/*
+!data/photos/.gitkeep
+!data/thumbnails/.gitkeep
+!data/temp/.gitkeep
+!data/backups/.gitkeep
+!data/database/.gitkeep
