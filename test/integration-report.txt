@@ -1,0 +1,11 @@
+联调测试时间: 2026-12-03 09:34:21
+设备: esp32s3-8C45988A2944 (真实 ESP32-S3 硬件)
+[PASS] 测试1 设备注册 device_id=esp32s3-8C45988A2944 found=True
+[PASS] 测试2 心跳在线 online=True rssi=-54 uptime=92s
+[PASS] 测试2 心跳时间 last_heartbeat=2026-12-03T01:33:49.491734
+[PASS] 测试4 照片上传 photo_id=f21d11b97cbe9b24...
+[PASS] 测试5 下发 SET_PHOTO command_id=096e933de380
+[PASS] 测试5 设备执行并上报 current_photo_id=f21d11b97cbe9b24
+[PASS] 测试6 下发 PAUSE 
+[PASS] 测试6 下发 RESUME 
+总计 8/8 通过
